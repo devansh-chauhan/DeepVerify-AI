@@ -58,15 +58,6 @@ packages.txt           # Linux packages required on Streamlit Cloud
 
 The trained checkpoint files in `models/` must be present for image and video inference.
 
-## Deploy on Streamlit Community Cloud
-
-1. Create an app at [share.streamlit.io](https://share.streamlit.io/).
-2. Select this repository and the `main` branch.
-3. Set the entry-point file to `app.py`.
-4. Deploy.
-
-Streamlit Cloud installs the Python packages in `requirements.txt` and the Linux runtime packages in `packages.txt` automatically.
-
 ## Tech stack
 
 - Python and Streamlit
@@ -74,14 +65,6 @@ Streamlit Cloud installs the Python packages in `requirements.txt` and the Linux
 - EfficientNet-B0
 - OpenCV and Pillow
 - NumPy, Pandas, Scikit-learn, and Matplotlib
-
-## Team
-
-- Devansh Chauhan
-- Mohd. Abid
-- Anmol Pal
-
-Project guide: Mr. Abhishek Sengar
 
 ## Disclaimer
 
