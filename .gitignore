@@ -15,11 +15,6 @@ scratch/
 temp/
 *.log
 
-# Downloaded or generated ML artefacts (recreate or store externally)
-/models/
-/data/
-/dataset/
-
 # Local secrets
 .env
 .env.*
