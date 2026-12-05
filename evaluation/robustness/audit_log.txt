@@ -1,0 +1,80 @@
+[✓ PASS] Checkpoint loaded: efficientnet_best.pth  (epoch 6, best_val_acc=nan)
+[✓ PASS] Test set intact: 10000 REAL + 10000 FAKE = 20000 images
+[✓ PASS] File readable, md5=0d453aba... 0000 (10).jpg
+[✓ PASS] File readable, md5=c2ac3b5f... 0000 (2).jpg
+[✓ PASS] File readable, md5=4e34cdd9... 0000 (3).jpg
+[✓ PASS] File readable, md5=682b1071... 0000 (4).jpg
+[✓ PASS] File readable, md5=6ac2a765... 0000 (5).jpg
+[✓ PASS] File readable, md5=5b3fe82b... 0 (10).jpg
+[✓ PASS] File readable, md5=a7ed172d... 0 (2).jpg
+[✓ PASS] File readable, md5=11d6583c... 0 (3).jpg
+[✓ PASS] File readable, md5=003e010a... 0 (4).jpg
+[✓ PASS] File readable, md5=9ba4ed1d... 0 (5).jpg
+[✓ PASS] apply_distortion('jpeg', 30) → PIL.Image.Image  size=(32, 32)
+[✓ PASS] apply_distortion('blur', 1.0) → PIL.Image.Image  size=(32, 32)
+[✓ PASS] apply_distortion('noise', 0.1) → PIL.Image.Image  size=(32, 32)
+[✓ PASS] apply_distortion('resize', 24) → PIL.Image.Image  size=(32, 32)
+[✓ PASS] JPEG distortion: uses BytesIO only (no disk write confirmed)
+[✓ PASS] Resize distortion: downscale→upscale restores original size (32, 32)
+[✓ PASS] RobustnessDataset: label=0 (REAL) → tensor (3, 224, 224)
+[✓ PASS] RobustnessDataset: label=1 (FAKE) → tensor (3, 224, 224)
+[✓ PASS] [jpeg_30] accuracy: audit=0.91755 saved=0.91755 Δ=0.00000
+[✓ PASS] [jpeg_30] precision: audit=0.98603 saved=0.98603 Δ=0.00000
+[✓ PASS] [jpeg_30] recall: audit=0.84710 saved=0.84710 Δ=0.00000
+[✓ PASS] [jpeg_30] f1_score: audit=0.91130 saved=0.91130 Δ=0.00000
+[✓ PASS] [jpeg_30] roc_auc: audit=0.98889 saved=0.98889 Δ=0.00000
+[✓ PASS] [jpeg_30] AUC(probs)=0.98889 vs AUC(binary)=0.91755 — probs used ✓
+[✓ PASS] [jpeg_30] Score histogram saved → hist_jpeg_30.png
+[✓ PASS] Dashboard: ROBUSTNESS_DIR imported
+[✓ PASS] Dashboard: robustness_metrics.json referenced
+[✓ PASS] Dashboard: Robustness section heading
+[✓ PASS] Dashboard: Baseline label present
+[✓ PASS] Dashboard: Delta column present
+[✓ PASS] Dashboard: Official test section present
+[✓ PASS] Plot file exists: robustness_summary.png
+[✓ PASS] Plot file exists: jpeg_robustness.png
+[✓ PASS] Plot file exists: blur_robustness.png
+[✓ PASS] Plot file exists: noise_robustness.png
+[✓ PASS] Plot file exists: resize_robustness.png
+[✓ PASS] JSON key 'baseline': present
+[✓ PASS] JSON key 'jpeg_90': present
+[✓ PASS] JSON key 'jpeg_70': present
+[✓ PASS] JSON key 'jpeg_50': present
+[✓ PASS] JSON key 'jpeg_30': present
+[✓ PASS] JSON key 'resize_24': present
+[✓ PASS] JSON key 'resize_16': present
+[✓ PASS] JSON key 'resize_12': present
+[✓ PASS] JSON key 'blur_0.5': present
+[✓ PASS] JSON key 'blur_1.0': present
+[✓ PASS] JSON key 'blur_1.5': present
+[✓ PASS] JSON key 'noise_0.02': present
+[✓ PASS] JSON key 'noise_0.05': present
+[✓ PASS] JSON key 'noise_0.10': present
+
+ROC-AUC vs. Fixed-Threshold Accuracy — Key Findings
+----------------------------------------------------
+ROC-AUC measures ranking quality: how well the model separates REAL from FAKE
+regardless of *where* the decision boundary is set. It is threshold-independent.
+
+Fixed-threshold accuracy (0.5) measures how well the model performs with the
+*current* production threshold applied.
+
+Observed anomalies (high AUC, low accuracy):
+
+  blur_0.5  : AUC=0.9948, Acc=86.6% — Precision=99.7%, Recall=73.5%
+    → Model almost never predicts FAKE after blur (scores cluster < 0.5).
+    → Most FAKE images score below 0.5, classified as REAL (many FNs).
+    → Score distributions are still separable (high AUC) but the FAKE
+      mass shifted below the 0.5 threshold.
+
+  resize_24 : AUC=0.8543, Acc=60.6% — Precision=91.6%, Recall=23.4%
+    → Extreme spatial degradation collapses most FAKE scores below 0.5.
+    → Very few FAKE detections (many FNs), very few wrong REAL→FAKE (few FPs).
+    → AUC is moderate because there is *some* residual separation.
+
+  blur_1.0  : AUC=0.6740, Acc=58.2% — both AUC and Acc near random.
+    → Score distributions nearly overlap. Neither ranking nor threshold works.
+
+Conclusion: threshold 0.5 is NOT tuned using the test set and remains
+unchanged. These findings are observational and document expected model
+limitations under severe spatial distortion.

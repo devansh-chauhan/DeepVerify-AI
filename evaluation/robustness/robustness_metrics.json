@@ -1,0 +1,161 @@
+{
+    "evaluation_date": "2026-11-17 18:51:11",
+    "smoke_test": false,
+    "test_images_per_condition": 20000,
+    "results": {
+        "baseline": {
+            "accuracy": 0.9855,
+            "precision": 0.9851119104716227,
+            "recall": 0.9859,
+            "f1_score": 0.9855057976809276,
+            "roc_auc": 0.9989911400000002,
+            "samples": 20000,
+            "display_name": "Baseline (Clean)",
+            "distortion_type": "baseline",
+            "severity": 0
+        },
+        "jpeg_90": {
+            "accuracy": 0.98395,
+            "precision": 0.9856497742097341,
+            "recall": 0.9822,
+            "f1_score": 0.9839218632607062,
+            "roc_auc": 0.9988451600000001,
+            "samples": 20000,
+            "display_name": "JPEG (Q=90)",
+            "distortion_type": "jpeg",
+            "severity": 90
+        },
+        "jpeg_70": {
+            "accuracy": 0.9842,
+            "precision": 0.9817910447761194,
+            "recall": 0.9867,
+            "f1_score": 0.9842394014962593,
+            "roc_auc": 0.9988856750000001,
+            "samples": 20000,
+            "display_name": "JPEG (Q=70)",
+            "distortion_type": "jpeg",
+            "severity": 70
+        },
+        "jpeg_50": {
+            "accuracy": 0.95555,
+            "precision": 0.9799810346644189,
+            "recall": 0.9301,
+            "f1_score": 0.9543892052742291,
+            "roc_auc": 0.99413861,
+            "samples": 20000,
+            "display_name": "JPEG (Q=50)",
+            "distortion_type": "jpeg",
+            "severity": 50
+        },
+        "jpeg_30": {
+            "accuracy": 0.91755,
+            "precision": 0.9860318938423932,
+            "recall": 0.8471,
+            "f1_score": 0.911301167231456,
+            "roc_auc": 0.9888902099999999,
+            "samples": 20000,
+            "display_name": "JPEG (Q=30)",
+            "distortion_type": "jpeg",
+            "severity": 30
+        },
+        "resize_24": {
+            "accuracy": 0.60615,
+            "precision": 0.9157853505679593,
+            "recall": 0.2338,
+            "f1_score": 0.372500597466741,
+            "roc_auc": 0.8542638549999999,
+            "samples": 20000,
+            "display_name": "Resize (24x24)",
+            "distortion_type": "resize",
+            "severity": 24
+        },
+        "resize_16": {
+            "accuracy": 0.59045,
+            "precision": 0.5939349880569114,
+            "recall": 0.5719,
+            "f1_score": 0.5827092567120078,
+            "roc_auc": 0.6441166150000001,
+            "samples": 20000,
+            "display_name": "Resize (16x16)",
+            "distortion_type": "resize",
+            "severity": 16
+        },
+        "resize_12": {
+            "accuracy": 0.5879,
+            "precision": 0.5810586499446698,
+            "recall": 0.6301,
+            "f1_score": 0.6045864517367108,
+            "roc_auc": 0.63937378,
+            "samples": 20000,
+            "display_name": "Resize (12x12)",
+            "distortion_type": "resize",
+            "severity": 12
+        },
+        "blur_0.5": {
+            "accuracy": 0.8662,
+            "precision": 0.997014115092291,
+            "recall": 0.7346,
+            "f1_score": 0.845923537540304,
+            "roc_auc": 0.9948410900000001,
+            "samples": 20000,
+            "display_name": "Blur (r=0.5)",
+            "distortion_type": "blur",
+            "severity": 0.5
+        },
+        "blur_1.0": {
+            "accuracy": 0.582,
+            "precision": 0.6573292402148887,
+            "recall": 0.3426,
+            "f1_score": 0.4504338679989482,
+            "roc_auc": 0.673988075,
+            "samples": 20000,
+            "display_name": "Blur (r=1.0)",
+            "distortion_type": "blur",
+            "severity": 1.0
+        },
+        "blur_1.5": {
+            "accuracy": 0.57605,
+            "precision": 0.5492456128990482,
+            "recall": 0.8482,
+            "f1_score": 0.6667452737491648,
+            "roc_auc": 0.69213792,
+            "samples": 20000,
+            "display_name": "Blur (r=1.5)",
+            "distortion_type": "blur",
+            "severity": 1.5
+        },
+        "noise_0.02": {
+            "accuracy": 0.9696,
+            "precision": 0.9614779874213837,
+            "recall": 0.9784,
+            "f1_score": 0.9698651863600317,
+            "roc_auc": 0.9966032149999999,
+            "samples": 20000,
+            "display_name": "Noise (\u03c3=0.02)",
+            "distortion_type": "noise",
+            "severity": 0.02
+        },
+        "noise_0.05": {
+            "accuracy": 0.89565,
+            "precision": 0.8591268040301352,
+            "recall": 0.9465,
+            "f1_score": 0.9006994337916925,
+            "roc_auc": 0.9682256099999998,
+            "samples": 20000,
+            "display_name": "Noise (\u03c3=0.05)",
+            "distortion_type": "noise",
+            "severity": 0.05
+        },
+        "noise_0.10": {
+            "accuracy": 0.6708,
+            "precision": 0.6142169319245687,
+            "recall": 0.9185,
+            "f1_score": 0.7361545243247576,
+            "roc_auc": 0.7508800950000001,
+            "samples": 20000,
+            "display_name": "Noise (\u03c3=0.10)",
+            "distortion_type": "noise",
+            "severity": 0.1
+        }
+    }
+}

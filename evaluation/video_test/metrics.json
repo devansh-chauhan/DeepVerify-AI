@@ -1,0 +1,27 @@
+{
+    "checkpoint": "models\\uadfv_video_best.pth",
+    "architecture": "EfficientNet-B0",
+    "dataset": "UADFV",
+    "split": "test",
+    "aggregation": "mean_frame_fake_probability",
+    "frames_per_video": 8,
+    "threshold": 0.5,
+    "test_videos": 16,
+    "real_videos": 8,
+    "fake_videos": 8,
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1_score": 1.0,
+    "roc_auc": 1.0,
+    "confusion_matrix": [
+        [
+            8,
+            0
+        ],
+        [
+            0,
+            8
+        ]
+    ]
+}

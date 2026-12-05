@@ -1,0 +1,26 @@
+# Local Python environment and bytecode
+.venv/
+__pycache__/
+*.py[cod]
+
+# Editor and test caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.vscode/
+.idea/
+
+# Local runtime output
+scratch/
+temp/
+*.log
+
+# Downloaded or generated ML artefacts (recreate or store externally)
+/models/
+/data/
+/dataset/
+
+# Local secrets
+.env
+.env.*
+!.env.example
